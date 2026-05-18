@@ -20,7 +20,7 @@ public interface MessageFeignClient {
     SaResult listNotice();
 
     @DeleteMapping("/messages/admin/{noticeId}")
-    SaResult removeNotice(@PathVariable Long noticeId);
+    SaResult removeNotice(@PathVariable("noticeId") Long noticeId);
 
     @PostMapping("/messages/admin/reply-feedback")
     SaResult replyFeedbackNotify(MessageDto messageDto);

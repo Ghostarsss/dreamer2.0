@@ -16,7 +16,7 @@ public interface PostFeignClient {
     Page<PostVo> pagePendingPosts(@RequestParam("page") Integer page);
 
     @PutMapping("/posts/admin/check/{postId}")
-    SaResult checkPost(@PathVariable Long postId, @RequestParam("status") Integer status);
+    SaResult checkPost(@PathVariable("postId") Long postId, @RequestParam("status") Integer status);
 
     @GetMapping("/posts/admin/count")
     Long countPosts();
@@ -25,5 +25,5 @@ public interface PostFeignClient {
     Long countComments();
 
     @GetMapping("/posts/{postId}")
-    public SaResult queryPostByPostId(@PathVariable Long postId);
+    public SaResult queryPostByPostId(@PathVariable("postId") Long postId);
 }

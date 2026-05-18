@@ -2,6 +2,8 @@ server:
   port: 8090
 
 spring:
+  profiles:
+    active: prod
   mail:
     host: smtp.qq.com
     port: 465
@@ -17,6 +19,8 @@ spring:
       enabled: true
       max-file-size: 10MB
       resolve-lazily: true
+  application:
+    name: auth-service
 
 # 日志路径
 logging:

@@ -18,7 +18,6 @@ import com.dreamer.common.message.SystemMessage;
 import com.dreamer.common.message.UserMessage;
 import com.dreamer.postservice.constant.LikesConstant;
 import com.dreamer.common.constant.PostConstant;
-import com.dreamer.postservice.entity.pojo.Comment;
 import com.dreamer.postservice.entity.pojo.Post;
 import com.dreamer.common.entity.vo.PostVo;
 import com.dreamer.postservice.feign.UserFeignClient;
@@ -29,7 +28,6 @@ import com.dreamer.postservice.message.PostMessage;
 import com.dreamer.postservice.service.ICommentService;
 import com.dreamer.postservice.service.ILikesService;
 import com.dreamer.postservice.service.IPostService;
-import io.seata.spring.annotation.GlobalTransactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.redisson.api.RLock;
@@ -478,7 +476,6 @@ public class PostServiceImpl extends ServiceImpl<PostMapper, Post> implements IP
     }
 
     @Override
-    @GlobalTransactional
     public SaResult protonPost(Long postId, Integer protons) {
 
         long userId = StpUtil.getLoginIdAsLong();

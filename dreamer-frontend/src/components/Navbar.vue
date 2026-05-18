@@ -206,7 +206,7 @@ let timer: number | null = null
 /* 用户信息 */
 const user = ref({
   username: 'dreamer',
-  avatar: '',
+  avatar: logo,
 })
 
 /* 路由跳转 */
@@ -281,7 +281,11 @@ const getUserInfo = async () => {
 
     if (res.data.code === 200) {
 
-      user.value = res.data.data
+      user.value = {
+        ...res.data.data,
+        avatar: res.data.data.avatar || logo
+      }
+
       localStorage.setItem('userId', res.data.data.id)
       localStorage.setItem('role', res.data.data.role)
 

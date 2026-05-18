@@ -9,5 +9,5 @@ import org.springframework.web.bind.annotation.PathVariable;
 public interface PostFeignClient {
 
     @GetMapping("/posts/{postId}")
-    public SaResult queryPostByPostId(@PathVariable Long postId);
+    public SaResult queryPostByPostId(@PathVariable("postId") Long postId);
 }

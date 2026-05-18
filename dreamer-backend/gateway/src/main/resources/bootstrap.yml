@@ -3,7 +3,9 @@ spring:
     name: auth-service
   cloud:
     nacos:
-      server-addr: 127.0.0.1:8848
+      server-addr: nacos:8848
+      username: nacos
+      password: 667667
       # 配置中心
       config:
         file-extension: yaml
@@ -13,4 +15,6 @@ spring:
             refresh: true
       # 服务注册发现
       discovery:
-        server-addr: 127.0.0.1:8848
+        server-addr: nacos:8848
+        username: nacos
+        password: 667667

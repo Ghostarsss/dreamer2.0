@@ -1,11 +1,11 @@
 spring:
   data:
     redis:
-      host: localhost
+      host: redis
       password: 667667
       port: 6379
   rabbitmq:
-    host: localhost
+    host: rabbitmq
     port: 5672
     username: guest
     password: guest

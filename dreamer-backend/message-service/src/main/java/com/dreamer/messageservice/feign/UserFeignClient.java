@@ -13,7 +13,7 @@ import java.util.List;
 public interface UserFeignClient {
 
     @GetMapping("/users/{userId}")
-    public SaResult queryUserById(@PathVariable String userId);
+    public SaResult queryUserById(@PathVariable("userId") String userId);
 
     @GetMapping("/users/all-admin")
     public SaResult listAdmin();

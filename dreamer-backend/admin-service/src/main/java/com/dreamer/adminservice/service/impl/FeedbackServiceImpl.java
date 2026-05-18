@@ -17,13 +17,11 @@ import com.dreamer.common.constant.ScrollConstant;
 import com.dreamer.common.entity.dto.MessageDto;
 import com.dreamer.common.message.SystemMessage;
 import com.dreamer.common.message.UserMessage;
-import io.seata.spring.annotation.GlobalTransactional;
 import lombok.RequiredArgsConstructor;
 import org.redisson.api.RLock;
 import org.redisson.api.RedissonClient;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.concurrent.TimeUnit;
@@ -97,7 +95,6 @@ public class FeedbackServiceImpl extends ServiceImpl<FeedbackMapper, Feedback> i
     }
 
     @Override
-    @GlobalTransactional
     public SaResult replyFeedback(Long feedbackId, String reply) {
 
         //处理反馈

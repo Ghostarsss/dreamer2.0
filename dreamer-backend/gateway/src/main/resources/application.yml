@@ -44,12 +44,6 @@ spring:
           predicates:
             - Path=/feedbacks/**,/admin/**,/system/**
 
-    sentinel:
-      transport:
-        dashboard: localhost:9527
-      enabled: true
-
-
 server:
   port: 8081
 
